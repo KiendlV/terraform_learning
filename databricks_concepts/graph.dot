@@ -1,0 +1,19 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] provider[\"terraform.io/builtin/terraform\"]" [label = "provider[\"terraform.io/builtin/terraform\"]", shape = "diamond"]
+		"[root] terraform_data.catalog (expand)" [label = "terraform_data.catalog", shape = "box"]
+		"[root] terraform_data.job (expand)" [label = "terraform_data.job", shape = "box"]
+		"[root] terraform_data.schema (expand)" [label = "terraform_data.schema", shape = "box"]
+		"[root] terraform_data.table (expand)" [label = "terraform_data.table", shape = "box"]
+		"[root] var.databricks_host" [label = "var.databricks_host", shape = "note"]
+		"[root] provider[\"terraform.io/builtin/terraform\"] (close)" -> "[root] terraform_data.job (expand)"
+		"[root] root" -> "[root] provider[\"terraform.io/builtin/terraform\"] (close)"
+		"[root] root" -> "[root] var.databricks_host"
+		"[root] terraform_data.catalog (expand)" -> "[root] provider[\"terraform.io/builtin/terraform\"]"
+		"[root] terraform_data.job (expand)" -> "[root] terraform_data.table (expand)"
+		"[root] terraform_data.schema (expand)" -> "[root] terraform_data.catalog (expand)"
+		"[root] terraform_data.table (expand)" -> "[root] terraform_data.schema (expand)"
+	}
+}
